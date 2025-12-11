@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Film</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body { background: #0b0c10; color: #c5c6c7; font-family: 'Segoe UI', sans-serif; }
+    .container { max-width: 1200px; margin: auto; padding: 20px; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .header h1 { color: #66fcf1; }
+    .movie-grid { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+    .movie-card {
+      max-width: 260px; background: #1a1a1e; border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.5); overflow: hidden;
+      transition: 0.3s; position: relative;
+    }
+    .movie-card:hover { transform: translateY(-8px); }
+    .movie-card img { width: 100%; height: 380px; object-fit: cover; }
+    .movie-content { padding: 15px; text-align: center; }
+    .movie-content h3 { color: #66fcf1; margin-bottom: 8px; }
+    .movie-content p { color: #999; font-size: 0.9em; margin-bottom: 12px; }
+    .watch-button {
+      display: block; width: 85%; padding: 10px; margin: 0 auto 15px auto;
+      background: #66fcf1; color: #0b0c10; border-radius: 8px;
+      text-decoration: none; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>⭐ Bookmark Film</h1>
+      <p>Film yang sudah kamu tandai untuk ditonton ulang.</p>
+    </header>
+
+    <div class="movie-grid" id="bookmarkGrid">
+      <!-- Film hasil bookmark muncul di sini -->
+    </div>
+  </div>
+
+  <script>
+    const bookmarkGrid = document.getElementById("bookmarkGrid");
+    const bookmarks = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+    if (bookmarks.length === 0) {
+      bookmarkGrid.innerHTML = "<p>Belum ada film yang kamu tandai ⭐</p>";
+    } else {
+      bookmarks.forEach(movie => {
+        const card = document.createElement("div");
+        card.classList.add("movie-card");
+        card.innerHTML = `
+          <img src="${movie.img}" alt="Poster ${movie.title}">
+          <div class="movie-content">
+            <h3>${movie.title}</h3>
+            <p>${movie.desc}</p>
+            <a href="${movie.link}" target="_blank" class="watch-button">Tonton Ulang</a>
+          </div>
+        `;
+        bookmarkGrid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

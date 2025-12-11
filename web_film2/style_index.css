@@ -1,0 +1,392 @@
+
+        :root {
+            --bg-color: #0a182c;
+            --card-bg-color: #1a1a1e;
+            --text-color: #c5c6c7;
+            --secondary-text-color: #66666e;
+            --accent-color: #66fcf1; 
+            --dark-accent: #45a29e;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --hover-shadow-color: rgba(0, 0, 0, 0.6);
+            --overlay-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background-color: var(--card-bg-color);
+            box-shadow: 2px 0 10px var(--shadow-color);
+            transition: left 0.3s ease;
+            z-index: 1000;
+            padding-top: 60px;
+        }
+        .sidebar.active {
+            left: 0;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            border-bottom: 1px solid var(--secondary-text-color);
+        }
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: background 0.3s ease;
+        }
+        .sidebar ul li a i {
+            margin-right: 15px;
+            color: var(--accent-color);
+        }
+        .sidebar ul li a:hover,
+        .sidebar ul li a.active {
+            background-color: var(--dark-accent);
+            color: var(--bg-color);
+        }
+
+        .menu-toggle {
+            position: fixed;
+            top: 15px;
+            left: 20px;
+            font-size: 1.8em;
+            color: var(--accent-color);
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .shifted {
+            margin-left: 250px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 30px;
+        }
+        .header h1 {
+            font-size: 3em;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(102, 252, 241, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .bookmark-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--text-color);
+            z-index: 10;
+        }
+        .bookmark-btn.active i {
+            color: gold; 
+        }
+
+        .search-container {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .search-container input[type="text"] {
+            width: 80%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            background-color: var(--card-bg-color);
+            color: var(--text-color);
+            font-size: 1.1em;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .search-container input[type="text"]::placeholder {
+            color: var(--secondary-text-color);
+        }
+        .search-container input[type="text"]:focus {
+            border-color: var(--dark-accent);
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.4);
+        }
+
+        .movie-section {
+            margin-bottom: 60px;
+        }
+        .section-title {
+            font-size: 2em;
+            border-left: 6px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 35px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .movie-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .movie-card {
+            width: 100%;
+            max-width: 280px;
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .movie-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 15px 30px var(--hover-shadow-color);
+        }
+        .movie-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+        
+        .movie-player {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            display: none; 
+            position: relative;
+        }
+        .movie-player video {
+            width: 100%;
+            height: 100%;
+        }
+        .movie-player .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 11;
+        }
+        .movie-card.playing .movie-info,
+        .movie-card.playing .poster-overlay,
+        .movie-card.playing .badges,
+        .movie-card.playing .watch-button {
+            display: none;
+        }
+        .movie-card.playing .movie-player {
+            display: block; 
+        }
+        
+        .movie-info {
+            position: relative;
+        }
+        .poster-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay-color);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .movie-card:hover .poster-overlay {
+            opacity: 1;
+        }
+        
+        .movie-content {
+            padding: 18px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .movie-content h3 {
+            font-size: 1.3em;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+        }
+        .movie-content p {
+            font-size: 0.9em;
+            color: var(--secondary-text-color);
+            margin-bottom: 15px;
+            height: 4.5em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+        
+        .watch-button {
+            display: block;
+            width: 85%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            z-index: 10;
+            cursor: pointer;
+        }
+        .movie-card:hover .watch-button {
+            opacity: 1;
+            transform: translateX(-50%) scale(1.05);
+        }
+        .watch-button:hover {
+            background-color: var(--dark-accent);
+            transform: translateX(-50%) scale(1.1);
+        }
+        
+        .badges {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            display: flex;
+            gap: 8px;
+            z-index: 5;
+        }
+        .rating, .genre-tag {
+            background-color: var(--overlay-color);
+            color: var(--text-color);
+            font-size: 0.8em;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .rating {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+        .rating i {
+            color: #ffda00;
+        }
+        
+        .genre-filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        .genre-button {
+            padding: 10px 20px;
+            border: 2px solid var(--accent-color);
+            border-radius: 20px;
+            background-color: transparent;
+            color: var(--accent-color);
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .genre-button:hover, .genre-button.active {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: var(--secondary-text-color);
+        }
+
+        /* Halaman bookmark disembunyikan secara default */
+        .bookmark-page {
+            display: none;
+        }
+        .bookmark-page.active {
+            display: block;
+        }
+
+        @media (max-width: 992px) {
+            .movie-card {
+                max-width: 45%;
+            }
+            .header h1 {
+                font-size: 2.2em;
+            }
+            .section-title {
+                font-size: 1.7em;
+            }
+        }
+        @media (max-width: 600px) {
+            .movie-card {
+                max-width: 90%;
+            }
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .section-title {
+                font-size: 1.5em;
+            }
+        }
+        
+        .top-nav {
+            width: 100%;
+            text-align: right;
+            padding: 10px 20px;
+        }
+        
+        .top-btn {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
